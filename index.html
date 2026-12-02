@@ -8,12 +8,16 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Good Things 2026</title>
+<link rel="preload" href="bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="lilita-one.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Bungee';src:url('bungee.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Lilita One';src:url('lilita-one.woff2') format('woff2');font-display:swap}
 :root{--bg:#160B2E;--deep:#0D0620;--purple:#2B1650;--plum:#7A1F6E;--pink:#E8458B;--yellow:#FFE600;--muted:#B9A9D9;--card:#24143F}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body{min-height:100vh;display:flex;flex-direction:column;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-.display{font-family:Impact,"Arial Narrow Bold","Roboto Condensed",sans-serif;letter-spacing:1px;font-weight:400}
+.display{font-family:"Bungee",Impact,sans-serif;font-weight:400}
 header{background:linear-gradient(180deg,var(--purple),var(--plum));padding:calc(16px + env(safe-area-inset-top)) 18px 14px;border-bottom:4px solid var(--pink);position:sticky;top:0;z-index:5}
 header .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 header h1{margin:0;font-size:32px}
@@ -37,7 +41,7 @@ button{font-family:inherit;cursor:pointer}
 .band.fav{background:var(--yellow);color:var(--bg)}
 .band.past{opacity:.45}
 .band .info{flex:1;min-width:0}
-.band .nm{font-weight:800;font-size:15px}
+.band .nm{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:18px;letter-spacing:.3px}
 .band .meta{font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}
 .band.fav .meta{color:#4a3a1a}
 .band .clash{font-size:11px;font-weight:800;color:var(--pink);margin-top:3px}
@@ -59,7 +63,7 @@ button{font-family:inherit;cursor:pointer}
 .srow{display:grid;grid-template-columns:34px 1fr;gap:8px;font-size:13px;padding:6px 0;border-top:1px solid var(--purple)}
 .srow .sn{font-weight:800;color:var(--yellow)}
 .srow .sn.p{color:var(--pink)}
-.srow .on{font-weight:800}
+.srow .on{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:15px;letter-spacing:.3px}
 .srow .nx{color:var(--muted);margin-top:2px}
 .srow .star{color:var(--yellow)}
 .empty{text-align:center;padding:40px 16px;color:var(--muted);line-height:1.5}
@@ -206,7 +210,7 @@ function renderStages(){
     var nx=g.filter(function(b){return b.start>at;})[0];
     var star=function(b){return favs.has(b.id)?' <span class="star">♥</span>':'';};
     h+='<div class="srow"><div class="sn'+(s%2===0?' p':'')+'">S'+s+'</div><div>'+
-     (on?'<div class="on">'+on.name+star(on)+' <span style="color:var(--muted);font-weight:600">until '+endTxt(on)+'</span></div>':'<div style="color:var(--muted)">Nothing on</div>')+
+     (on?'<div class="on">'+on.name+star(on)+' <span style="color:var(--muted);font-weight:600;font-family:system-ui,sans-serif;font-size:13px">until '+endTxt(on)+'</span></div>':'<div style="color:var(--muted)">Nothing on</div>')+
      (nx?'<div class="nx">Next: '+nx.name+star(nx)+' at '+fmt(nx.start)+'</div>':'')+'</div></div>';
   });
   h+='</div>';
