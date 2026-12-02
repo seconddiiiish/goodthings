@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2B1650">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Good Things 2026</title>
+<style>
+:root{--bg:#160B2E;--deep:#0D0620;--purple:#2B1650;--plum:#7A1F6E;--pink:#E8458B;--yellow:#FFE600;--muted:#B9A9D9;--card:#24143F}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;display:flex;flex-direction:column;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.display{font-family:Impact,"Arial Narrow Bold","Roboto Condensed",sans-serif;letter-spacing:1px;font-weight:400}
+header{background:linear-gradient(180deg,var(--purple),var(--plum));padding:calc(16px + env(safe-area-inset-top)) 18px 14px;border-bottom:4px solid var(--pink);position:sticky;top:0;z-index:5}
+header .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header h1{margin:0;font-size:32px}
+header .sub{font-size:13px;font-weight:700;color:var(--yellow);margin-top:4px}
+.pill{background:var(--yellow);color:var(--bg);font-weight:800;font-size:12px;padding:6px 10px;border-radius:6px;white-space:nowrap}
+main{flex:1;padding:12px 14px 20px;display:flex;flex-direction:column;gap:8px;max-width:640px;width:100%;margin:0 auto}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--deep);border-top:2px solid var(--purple);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-size:12px;font-weight:800;padding:18px 4px;letter-spacing:.5px}
+nav button.on{color:var(--yellow)}
+button{font-family:inherit;cursor:pointer}
+.next{background:var(--pink);color:var(--bg);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.next .lbl{font-size:11px;font-weight:800;letter-spacing:1px}
+.next .name{font-size:24px;line-height:1.1}
+.next .r{text-align:right;font-weight:800}
+.next .r .t{font-size:18px}
+.next .r .s{font-size:12px}
+.sect{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--muted);margin:10px 2px 2px}
+.slot{display:flex;gap:10px;align-items:stretch}
+.slot .time{width:56px;flex:none;font-size:13px;font-weight:800;color:var(--yellow);padding-top:12px}
+.band{flex:1;display:flex;align-items:center;gap:8px;border-radius:10px;padding:6px 4px 6px 12px;min-height:52px;background:var(--card)}
+.band.fav{background:var(--yellow);color:var(--bg)}
+.band.past{opacity:.45}
+.band .info{flex:1;min-width:0}
+.band .nm{font-weight:800;font-size:15px}
+.band .meta{font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}
+.band.fav .meta{color:#4a3a1a}
+.band .clash{font-size:11px;font-weight:800;color:var(--pink);margin-top:3px}
+.band.fav .clash{color:#B0124E}
+.stg{font-size:11px;font-weight:800;border:2px solid currentColor;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.band:not(.fav) .stg{color:var(--muted)}
+.heart{width:44px;height:44px;flex:none;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0}
+.seg{display:flex;background:var(--deep);border-radius:10px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;border-radius:8px;background:none;color:var(--muted);font-weight:800;font-size:13px;padding:11px 0}
+.seg button.on{background:var(--yellow);color:var(--bg)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:2px solid var(--pink);background:none;color:#fff;border-radius:20px;font-weight:800;font-size:12px;padding:9px 13px;min-height:40px}
+.chips button.on{background:var(--yellow);border-color:var(--yellow);color:var(--bg)}
+.panel{background:var(--deep);border:2px solid var(--pink);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.at{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.at .big{font-size:26px;color:var(--yellow);flex:1;text-align:center}
+.at button{border:2px solid var(--pink);background:none;color:#fff;border-radius:8px;font-weight:800;font-size:13px;min-width:52px;min-height:44px}
+.at button.now{background:var(--pink);color:var(--bg)}
+.srow{display:grid;grid-template-columns:34px 1fr;gap:8px;font-size:13px;padding:6px 0;border-top:1px solid var(--purple)}
+.srow .sn{font-weight:800;color:var(--yellow)}
+.srow .sn.p{color:var(--pink)}
+.srow .on{font-weight:800}
+.srow .nx{color:var(--muted);margin-top:2px}
+.srow .star{color:var(--yellow)}
+.empty{text-align:center;padding:40px 16px;color:var(--muted);line-height:1.5}
+.empty button{margin-top:14px;background:var(--yellow);color:var(--bg);border:0;border-radius:10px;font-weight:800;padding:14px 18px}
+.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1 class="display" id="title">MY DAY</h1>
+    <span class="pill" id="count">0 FAVES</span>
+  </div>
+  <div class="sub">SAT 5 DEC · SHOWGROUND, SYDNEY</div>
+</header>
+<main id="view"></main>
+<nav>
+  <button data-tab="day" class="on">MY DAY</button>
+  <button data-tab="all">ALL BANDS</button>
+  <button data-tab="stages">STAGES</button>
+</nav>
+<script>
+// ---------- Lineup data (minutes after midnight) ----------
+function t(s){var p=s.split(':');return (+p[0])*60+(+p[1]);}
+var RAW=[
+ [1,'Kami Kehoe','12:10','12:45'],[1,'P.O.D.','13:25','14:10'],[1,'Bilmuri','14:55','15:40'],
+ [1,'The All-American Rejects','16:30','17:30'],[1,'Spiritbox','18:30','19:30'],[1,'Limp Bizkit','20:30','22:00','Closing'],
+ [2,'Slowly Slowly','12:45','13:25'],[2,'Neck Deep','14:10','14:55'],[2,'Grinspoon','15:40','16:30'],
+ [2,'Polaris','17:30','18:30'],[2,'Simple Plan','19:30','20:30'],
+ [3,'House of Protection','12:50','13:30'],[3,'All Them Witches','14:10','14:50'],[3,'The Devil Wears Prada','15:30','16:15'],
+ [3,'Chad Gray','17:00','17:45','30 Years of Madness'],[3,'Millencolin','18:30','19:30','Pennybridge Pioneers'],[3,'Bad Religion','20:30','21:30'],
+ [4,'Vianova','12:20','12:50'],[4,'The Home Team','13:30','14:10'],[4,'Choirboys','14:50','15:30'],
+ [4,'Ministry','16:15','17:00','Farewell Australia'],[4,'MXPX','17:45','18:30'],[4,'Alexisonfire','19:30','20:30','Crisis'],
+ [5,'Flavuh','12:45','13:10'],[5,'Feel The Pain','13:30','14:00'],[5,'Future Palace','14:20','14:50'],
+ [5,'Voice of Baceprot','15:10','15:40'],[5,'IVRI','16:00','16:30'],[5,'Locked Shut','16:50','17:20'],
+ [5,'LØLØ','17:40','18:20'],[5,'Headwreck','18:40','19:20'],[5,'Speed','19:40','20:25'],[5,'The Black Queen','20:45','21:30']
+];
+var BANDS=RAW.map(function(r,i){return {id:i,stage:r[0],name:r[1],start:t(r[2]),end:t(r[3]),note:r[4]||'',closing:r[4]==='Closing'};});
+var FEST_DATE='2026-12-05';
+
+// ---------- Storage ----------
+var KEY='gt26-favs';
+var favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){}
+function saveFavs(){try{localStorage.setItem(KEY,JSON.stringify(Array.from(favs)));}catch(e){}}
+
+// ---------- Time helpers ----------
+// Test tip: add ?now=2026-12-05T18:35 to the URL to pretend it is festival day.
+function getNow(){
+  var q=new URLSearchParams(location.search).get('now');
+  var d=q?new Date(q):new Date();
+  if(isNaN(d))d=new Date();
+  var ymd=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  return {ymd:ymd,min:d.getHours()*60+d.getMinutes()};
+}
+function fmt(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(mm).padStart(2,'0')+ap;}
+function fmtShort(m){return fmt(m).replace(/(AM|PM)$/,'').trim();}
+function overlap(a,b){return a.start<b.end&&b.start<a.end;}
+function byStart(a,b){return a.start-b.start||a.stage-b.stage;}
+
+// ---------- UI state ----------
+var state={tab:'day',sort:'time',stage:0,at:null,roStage:1};
+var view=document.getElementById('view');
+
+function heart(b){
+  var on=favs.has(b.id);
+  return '<button class="heart" data-fav="'+b.id+'" aria-label="'+(on?'Remove ':'Add ')+b.name+(on?' from':' to')+' favourites" aria-pressed="'+on+'">'+
+   '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 5 23 8.5 21.5 12 19 16.5 12 21 12 21z" fill="'+(on?'#E8458B':'none')+'" stroke="'+(on?'#160B2E':'#B9A9D9')+'" stroke-width="2"/></svg></button>';
+}
+function endTxt(b){return b.closing?'Close':fmtShort(b.end);}
+function bandRow(b,opts){
+  opts=opts||{};
+  var fav=favs.has(b.id);
+  var now=getNow();
+  var past=now.ymd===FEST_DATE&&now.min>=b.end;
+  var clashes=[];
+  if(fav){BANDS.forEach(function(o){if(o.id!==b.id&&favs.has(o.id)&&overlap(b,o))clashes.push(o.name);});}
+  return '<div class="slot">'+(opts.noTime?'':'<div class="time">'+fmt(b.start)+'</div>')+
+   '<div class="band'+(fav?' fav':'')+(past?' past':'')+'"><div class="info">'+
+   '<div class="nm">'+b.name+'</div>'+
+   '<div class="meta">'+(opts.noTime?fmt(b.start)+' to '+endTxt(b):'Until '+endTxt(b))+(b.note&&!b.closing?' · '+b.note:'')+'</div>'+
+   (clashes.length?'<div class="clash">CLASH: '+clashes.join(', ')+'</div>':'')+
+   '</div><span class="stg">STAGE '+b.stage+'</span>'+heart(b)+'</div></div>';
+}
+
+// ---------- My Day ----------
+function renderDay(){
+  var list=BANDS.filter(function(b){return favs.has(b.id);}).sort(byStart);
+  if(!list.length){
+    return '<div class="empty">No favourites yet.<br>Tap the heart next to a band to add it to your day.<br><button data-tab="all">Browse all bands</button></div>';
+  }
+  var now=getNow(),card='';
+  if(now.ymd===FEST_DATE){
+    var on=list.filter(function(b){return b.start<=now.min&&now.min<b.end;});
+    var nxt=list.filter(function(b){return b.start>now.min;})[0];
+    if(on.length){var b=on[0];card=nextCard('ON NOW · '+(b.closing?'TILL CLOSE':'ENDS '+fmt(b.end)),b);}
+    else if(nxt){var mins=nxt.start-now.min,txt=mins<60?mins+' MIN':Math.floor(mins/60)+'H '+(mins%60)+'M';card=nextCard('UP NEXT · IN '+txt,nxt);}
+    else card='<div class="next"><div><div class="lbl">THAT’S A WRAP</div><div class="name display">GET HOME SAFE</div></div></div>';
+  }else if(now.ymd<FEST_DATE){
+    card=nextCard('SAT 5 DEC · FIRST UP',list[0]);
+  }
+  return card+'<div class="sect">YOUR SETS</div>'+list.map(function(b){return bandRow(b);}).join('');
+}
+function nextCard(lbl,b){
+  return '<div class="next"><div><div class="lbl">'+lbl+'</div><div class="name display">'+b.name.toUpperCase()+'</div></div>'+
+   '<div class="r"><div class="t">'+fmt(b.start)+'</div><div class="s">STAGE '+b.stage+'</div></div></div>';
+}
+
+// ---------- All Bands ----------
+function renderAll(){
+  var h='<div class="seg">'+[['time','By time'],['az','A to Z'],['stage','By stage']].map(function(s){
+    return '<button data-sort="'+s[0]+'" class="'+(state.sort===s[0]?'on':'')+'">'+s[1]+'</button>';}).join('')+'</div>';
+  h+='<div class="chips">'+[0,1,2,3,4,5].map(function(s){
+    return '<button data-stage="'+s+'" class="'+(state.stage===s?'on':'')+'">'+(s?'S'+s:'ALL')+'</button>';}).join('')+'</div>';
+  var list=BANDS.filter(function(b){return !state.stage||b.stage===state.stage;});
+  if(state.sort==='az'){
+    list.sort(function(a,b){return a.name.replace(/^The /,'').localeCompare(b.name.replace(/^The /,''));});
+    h+=list.map(function(b){return bandRow(b,{noTime:true});}).join('');
+  }else if(state.sort==='stage'){
+    [1,2,3,4,5].forEach(function(s){
+      var g=list.filter(function(b){return b.stage===s;}).sort(byStart);
+      if(g.length)h+='<div class="sect">STAGE '+s+'</div>'+g.map(function(b){return bandRow(b);}).join('');
+    });
+  }else{
+    h+=list.sort(byStart).map(function(b){return bandRow(b);}).join('');
+  }
+  return h;
+}
+
+// ---------- Stages ----------
+function renderStages(){
+  var now=getNow();
+  var isDay=now.ymd===FEST_DATE;
+  if(state.at===null)state.at=(isDay&&now.min>=720&&now.min<=1320)?now.min:18*60+30;
+  var at=state.at;
+  var h='<div class="panel"><div class="sect" style="margin:0">WHAT’S ON ACROSS ALL STAGES AT</div>'+
+   '<div class="at"><button data-at="-15" aria-label="15 minutes earlier">-15</button>'+
+   '<span class="big display">'+fmt(at)+'</span>'+
+   '<button data-at="15" aria-label="15 minutes later">+15</button>'+
+   (isDay?'<button class="now" data-at="now">NOW</button>':'')+'</div>';
+  [1,2,3,4,5].forEach(function(s){
+    var g=BANDS.filter(function(b){return b.stage===s;}).sort(byStart);
+    var on=g.filter(function(b){return b.start<=at&&at<b.end;})[0];
+    var nx=g.filter(function(b){return b.start>at;})[0];
+    var star=function(b){return favs.has(b.id)?' <span class="star">♥</span>':'';};
+    h+='<div class="srow"><div class="sn'+(s%2===0?' p':'')+'">S'+s+'</div><div>'+
+     (on?'<div class="on">'+on.name+star(on)+' <span style="color:var(--muted);font-weight:600">until '+endTxt(on)+'</span></div>':'<div style="color:var(--muted)">Nothing on</div>')+
+     (nx?'<div class="nx">Next: '+nx.name+star(nx)+' at '+fmt(nx.start)+'</div>':'')+'</div></div>';
+  });
+  h+='</div>';
+  h+='<div class="sect">RUNNING ORDER</div><div class="chips">'+[1,2,3,4,5].map(function(s){
+    return '<button data-ro="'+s+'" class="'+(state.roStage===s?'on':'')+'">STAGE '+s+'</button>';}).join('')+'</div>';
+  h+=BANDS.filter(function(b){return b.stage===state.roStage;}).sort(byStart).map(function(b){return bandRow(b);}).join('');
+  return h;
+}
+
+// ---------- Render + events ----------
+var TITLES={day:'MY DAY',all:'ALL BANDS',stages:'STAGES'};
+function render(){
+  document.getElementById('title').textContent=TITLES[state.tab];
+  document.getElementById('count').textContent=favs.size+(favs.size===1?' FAVE':' FAVES');
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===state.tab);});
+  view.innerHTML=state.tab==='day'?renderDay():state.tab==='all'?renderAll():renderStages();
+  view.insertAdjacentHTML('beforeend','<div class="foot">Times from the official Good Things 2026 Sydney set times. Saved on this phone only.</div>');
+}
+document.addEventListener('click',function(e){
+  var el=e.target.closest('button');if(!el)return;
+  var d=el.dataset;
+  if(d.tab){state.tab=d.tab;window.scrollTo(0,0);}
+  else if(d.fav!==undefined){var id=+d.fav;if(favs.has(id))favs.delete(id);else favs.add(id);saveFavs();}
+  else if(d.sort){state.sort=d.sort;}
+  else if(d.stage!==undefined){state.stage=+d.stage;}
+  else if(d.ro){state.roStage=+d.ro;}
+  else if(d.at){
+    if(d.at==='now')state.at=getNow().min;
+    else state.at=Math.min(1320,Math.max(720,state.at+(+d.at)));
+  }else return;
+  render();
+});
+render();
+setInterval(function(){if(state.tab==='day')render();},60000);
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js').catch(function(){});});
+}
+</script>
+</body>
+</html>
